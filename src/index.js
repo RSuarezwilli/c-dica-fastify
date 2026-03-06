@@ -14,3 +14,14 @@ app.post('/users', (req, res) => {
 app.listen({ port }, () => {
   console.log(`Example app listening on port ${port}`);
 });
+
+app.get('/hello' , (req, res) =>{
+
+    const name = req.query.name;
+
+    if (name ){
+        res.send(`Hello, ${name}!`);
+    }else{
+        res.send('Hello, World! '); 
+    }
+});
